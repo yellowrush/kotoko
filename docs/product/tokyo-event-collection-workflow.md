@@ -1,6 +1,6 @@
 # Tokyo Event Collection Workflow
 
-This workflow collects public Tokyo event candidates every morning for Kodoko content review.
+This workflow collects public Tokyo event candidates every week for Kodoko content review.
 It covers festivals, parenting events, child-friendly workshops, flea markets, bazaars, and
 seasonal family events.
 
@@ -25,9 +25,9 @@ seasonal family events.
 3. Licensed commercial feeds: for example EventBank. These require explicit configuration and
    license review before use.
 
-## Daily Run
+## Weekly Run
 
-GitHub Actions runs at 21:30 UTC, which is 06:30 JST.
+GitHub Actions runs every Saturday at 06:30 JST (Friday 21:30 UTC).
 
 Steps:
 

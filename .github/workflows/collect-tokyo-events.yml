@@ -2,7 +2,7 @@ name: Collect Tokyo Events
 
 on:
   schedule:
-    - cron: '30 21 * * *'
+    - cron: '30 21 * * 5'
   workflow_dispatch:
 
 permissions:
@@ -50,13 +50,15 @@ jobs:
         id: event-data-pr
         uses: peter-evans/create-pull-request@v6
         with:
+          token: ${{ secrets.CONTENT_PR_TOKEN != '' && secrets.CONTENT_PR_TOKEN || github.token }}
           branch: content/tokyo-events-${{ github.run_id }}
           base: develop
+          draft: true
           title: 'content(events): update Tokyo event places'
           commit-message: 'content(events): update Tokyo event places'
           labels: content-intake,tokyo-events
           body: |
-            Daily Tokyo event collection updated public event place data.
+            Scheduled Tokyo event collection updated public event place data.
 
             Review rules:
             - Publish only public event/place data.
@@ -118,7 +120,7 @@ jobs:
               errors: payload.errors.slice(0, 10),
             }, null, 2);
             const body = [
-              `Daily public Tokyo event collection produced ${payload.candidates.length} candidates from ${payload.sourceCount} resources.`,
+              `Scheduled public Tokyo event collection produced ${payload.candidates.length} candidates from ${payload.sourceCount} resources.`,
               '',
               `Full JSON artifact: ${artifactUrl}`,
               `Workflow run: ${runUrl}`,
